@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  );
+  return posts.map((post, i) => ({
+    params: { slug: post.id.replace(/\/index$/, '') },
+    props: {
+      post,
+      prev: posts[i + 1] ?? null,
+      next: posts[i - 1] ?? null,
+    },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+const slug = post.id.replace(/\/index$/, '');
+const url = `/posts/${slug}/`;
+---
+
+<BaseLayout title={`${post.data.title}｜${site.title}`} description={post.data.description ?? site.description} path={url} ogType="article">
+  <article class="post">
+    <header class="post__header container">
+      {
+        post.data.repost && (
+          <p class="repost-banner">
+            转载自 <a href={post.data.repost.url} rel="noopener">{post.data.repost.source}</a> · 作者 {post.data.repost.author}
+          </p>
+        )
+      }
+      <h1 class="post__title serif">{post.data.title}</h1>
+      <div class="post__meta">
+        <FormattedDate date={post.data.pubDate} />
+        {post.data.updated && (
+          <span class="post__updated">（更新于 <FormattedDate date={post.data.updated} />）</span>
+        )}
+        {
+          post.data.tags.length > 0 && (
+            <ul class="tag-list">
+              {post.data.tags.map((tag) => (
+                <li>
+                  <a href={`/tags/${tag}/`}>#{tag}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="post__body container prose">
+      <Content />
+    </div>
+
+    <nav class="post__pager container" aria-label="上下篇">
+      {
+        prev ? (
+          <a class="pager__link pager__link--prev" href={`/posts/${prev.id.replace(/\/index$/, '')}/`}>
+            <span class="pager__label">上一篇</span>
+            <span class="pager__title">{prev.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a class="pager__link pager__link--next" href={`/posts/${next.id.replace(/\/index$/, '')}/`}>
+            <span class="pager__label">下一篇</span>
+            <span class="pager__title">{next.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+  </article>
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`关于｜${site.title}`} description="关于本站与站长" path="/about/">
+  <section class="page-head">
+    <div class="container">
+      <p class="page-head__eyebrow">About</p>
+      <h1 class="page-head__title serif">关于</h1>
+    </div>
+  </section>
+  <section class="container prose prose--page">
+    <p>这里是 {site.author} 的个人博客，写技术、工具与各种思考。</p>
+    <p>
+      本站是一个纯静态站点：文章以 Markdown 存放，推送后自动构建发布。
+      订阅请用 <a href="/rss.xml">RSS</a>。
+    </p>
+  </section>
+</BaseLayout>

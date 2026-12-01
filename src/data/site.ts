@@ -1,0 +1,22 @@
+/**
+ * 站点信息——整个博客唯一需要你日常关注的配置文件。
+ * 站名、简介、社交链接都在这里改。
+ */
+export const site = {
+  /** 站名 */
+  title: "Eric's Blog",
+  /** 副标题 / 一句话介绍 */
+  subtitle: '智周万物，邃见未来',
+  /** 站长（文章默认作者） */
+  author: 'Eric Lee',
+  /** 线上地址 */
+  url: 'https://blog.xmsrv.tech',
+  locale: 'zh-CN',
+  /** 每个页面 head 里的默认描述 */
+  description: '个人博客：技术与思考的记录。',
+  /** 社交/外链，页脚展示 */
+  links: [
+    { label: 'GitHub', href: 'https://github.com/eric8376-ai' },
+    { label: 'RSS', href: '/rss.xml' },
+  ],
+} as const;

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b) =>
+  a.localeCompare(b, 'zh-Hans-CN'),
+);
+const count = (tag: string) => posts.filter((post) => post.data.tags.includes(tag)).length;
+---
+
+<BaseLayout title={`标签｜${site.title}`} description="按标签浏览文章" path="/tags/">
+  <section class="page-head">
+    <div class="container">
+      <p class="page-head__eyebrow">索引</p>
+      <h1 class="page-head__title serif">标签</h1>
+    </div>
+  </section>
+  <section class="container tag-cloud">
+    {
+      tags.map((tag) => (
+        <a class="tag-cloud__item" href={`/tags/${tag}/`}>
+          #{tag} <span>{count(tag)}</span>
+        </a>
+      ))
+    }
+  </section>
+</BaseLayout>

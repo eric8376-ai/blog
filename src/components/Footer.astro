@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p class="site-footer__tagline serif">{site.subtitle}</p>
+    <nav class="site-footer__links" aria-label="站内链接">
+      {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© {year} {site.author}</p>
+    <p>
+      <a href={site.url}>{site.url.replace(/^https?:\/\//, '')}</a>
+    </p>
+  </div>
+</footer>

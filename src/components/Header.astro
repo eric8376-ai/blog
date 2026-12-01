@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+
+const nav = [
+  { href: '/', label: '文章' },
+  { href: '/tags/', label: '标签' },
+  { href: '/about/', label: '关于' },
+];
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" focusable="false">
+          <circle cx="32" cy="32" r="27" stroke="currentColor" stroke-opacity=".22"></circle>
+          <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-opacity=".55"></circle>
+          <circle cx="32" cy="32" r="9.5" stroke="currentColor" stroke-width="1.6"></circle>
+          <circle cx="32" cy="32" r="3.4" fill="#b8862e"></circle>
+          <circle cx="51.8" cy="13.8" r="2.6" fill="#b8862e"></circle>
+        </svg>
+      </span>
+      <span class="brand__text serif">{site.title}</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

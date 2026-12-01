@@ -1,0 +1,7 @@
+# 个人博客，对搜索引擎与 AI 爬虫开放。
+
+User-agent: *
+Allow: /
+Disallow: /404
+
+Sitemap: https://blog.xmsrv.tech/sitemap-index.xml
