@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const categories = [
+    ...new Set(posts.map((post) => post.data.category).filter(Boolean)),
+  ];
+  return categories.map((category) => ({
+    params: { category },
+    props: {
+      posts: posts
+        .filter((post) => post.data.category === category)
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+}
+
+const { category } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<BaseLayout title={`${category}｜${site.title}`} description={`栏目「${category}」下的文章`} path={`/categories/${category}/`}>
+  <section class="page-head">
+    <div class="container">
+      <p class="page-head__eyebrow">栏目</p>
+      <h1 class="page-head__title serif">{category}</h1>
+      <p class="page-head__count">{posts.length} 篇</p>
+    </div>
+  </section>
+  <section class="post-list" aria-label="文章列表">
+    <div class="container">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>

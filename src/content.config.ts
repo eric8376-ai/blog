@@ -17,6 +17,8 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    /** 栏目：一篇文章至多属于一个栏目（后台管理，可选） */
+    category: z.string().optional(),
     /** true = 草稿，不会构建上线 */
     draft: z.boolean().default(false),
     /** 转载信息：标注原作者与原文出处 */

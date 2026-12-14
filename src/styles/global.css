@@ -481,6 +481,19 @@ button {
   color: var(--ink-mute);
 }
 
+.post__category {
+  font-size: 0.875rem;
+  color: var(--gold-deep);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+}
+
+.post__category:hover {
+  border-color: var(--gold-deep);
+}
+
 /* ---------- 11. 正文排版 ---------- */
 .prose {
   font-size: 1.0625rem;

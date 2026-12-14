@@ -40,6 +40,9 @@ const url = `/posts/${slug}/`;
         {post.data.updated && (
           <span class="post__updated">（更新于 <FormattedDate date={post.data.updated} />）</span>
         )}
+        {post.data.category && (
+          <a class="post__category" href={`/categories/${post.data.category}/`}>{post.data.category}</a>
+        )}
         {
           post.data.tags.length > 0 && (
             <ul class="tag-list">

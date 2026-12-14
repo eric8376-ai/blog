@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const categories = [...new Set(posts.map((post) => post.data.category).filter(Boolean))].sort((a, b) =>
+  a.localeCompare(b, 'zh-Hans-CN'),
+);
+const count = (category: string) =>
+  posts.filter((post) => post.data.category === category).length;
+---
+
+<BaseLayout title={`栏目｜${site.title}`} description="按栏目浏览文章" path="/categories/">
+  <section class="page-head">
+    <div class="container">
+      <p class="page-head__eyebrow">索引</p>
+      <h1 class="page-head__title serif">栏目</h1>
+    </div>
+  </section>
+  <section class="container tag-cloud">
+    {
+      categories.length > 0 ? (
+        categories.map((category) => (
+          <a class="tag-cloud__item" href={`/categories/${category}/`}>
+            {category} <span>{count(category)}</span>
+          </a>
+        ))
+      ) : (
+        <p class="page-head__count">还没有栏目，第一篇带栏目的文章发布后这里会出现</p>
+      )
+    }
+  </section>
+</BaseLayout>

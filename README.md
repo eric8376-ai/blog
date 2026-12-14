@@ -33,6 +33,7 @@ title: 标题
 description: 一句话摘要
 pubDate: 2026-12-01
 tags: [随笔]
+category: 随想       # 栏目，可选（一篇文章一个栏目）
 draft: false        # true = 草稿，不构建上线
 repost:             # 转载时标注（可选）
   author: 原作者
@@ -44,6 +45,11 @@ repost:             # 转载时标注（可选）
 ```
 
 发布：`git add . && git commit -m "新文章" && git push`。
+
+也可以在书桌（desk）后台写：自媒体组「个人博客」里编辑、传图、点发布，
+后台会经 GitHub 接口把 MD 写进本仓库并自动触发构建（MD 仍是唯一数据源，
+两边同时改同一篇时后保存的覆盖先保存的）。
+
 
 ## 本地开发
 
