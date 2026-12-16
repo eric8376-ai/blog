@@ -18,7 +18,7 @@
 
 /* ---------- 2. 设计变量 ---------- */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* 纸与墨 */
   --paper: #f7f4ee;
@@ -48,20 +48,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #10141f;
-    --paper-raised: #161c2b;
-    --ink: #e8e5dc;
-    --ink-soft: #b9c0cf;
-    --ink-mute: #7c8598;
-    --gold: #d3a552;
-    --gold-deep: #e3b45a;
-    --gold-soft: rgba(211, 165, 82, 0.14);
-    --line: rgba(232, 229, 220, 0.13);
-    --line-strong: rgba(232, 229, 220, 0.24);
-  }
-}
+
 
 /* ---------- 3. 基础 ---------- */
 *,

@@ -1,14 +1,12 @@
 /* 暖屋手账：纸纹点阵背景、胶带便签、卡片微倾、圆头像 */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: #f7f1e8; --card: #fffdf8; --fg: #4a4036; --mute: #9a8b7a;
   --orange: #d97b4a; --orange-deep: #b85f33; --tape: rgba(222, 168, 116, .28);
   --line: #e8ddcc; --code-bg: #4a4036; --dot: #eee2d0;
   --container: 44rem; --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #241d15; --card: #2e261c; --fg: #ece2d3; --mute: #a08f7c; --orange: #e59a6d; --orange-deep: #ebb08c; --tape: rgba(200, 150, 95, .25); --line: #3d3327; --code-bg: #1a150f; --dot: #2f2719; }
-}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {

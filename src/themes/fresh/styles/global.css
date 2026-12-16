@@ -1,14 +1,12 @@
 /* 清新卡片：浅蓝纸面、圆角卡片、彩色标签、双列网格 */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f2f6fa; --card: #ffffff; --fg: #33404f; --mute: #8a97a5;
   --blue: #4a90d9; --blue-soft: #e3f0fc; --pink: #f2789f; --pink-soft: #fce7ef;
   --green: #52b788; --green-soft: #e2f5eb; --line: #e4ebf2; --code-bg: #2d3a4a;
   --container: 50rem; --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #16202b; --card: #1f2b38; --fg: #dbe5ef; --mute: #7f93a6; --blue: #6fb1ec; --blue-soft: #1d3247; --pink: #f491b3; --pink-soft: #3d2733; --green: #6cc79a; --green-soft: #1d3a2d; --line: #2c3a49; --code-bg: #101821; }
-}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {

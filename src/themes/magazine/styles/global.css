@@ -5,15 +5,13 @@
   font-weight: 600; font-style: normal; font-display: swap;
 }
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: #faf7f0; --ink: #1a1a1a; --mute: #77716a; --gold: #b8862e;
   --line: #e3ddd0; --line-strong: #1a1a1a; --code-bg: #f1ece0;
   --serif: "Heading Serif", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
   --container: 46rem; --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #17140e; --ink: #e9e2d4; --mute: #948c7d; --line: #2e2a20; --line-strong: #e9e2d4; --code-bg: #221e15; }
-}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
