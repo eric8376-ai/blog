@@ -48,6 +48,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mg-list { display: flex; flex-direction: column; }
 .mg-row { display: flex; gap: 1.3rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .mg-no { font-family: Georgia, serif; font-size: 1.7rem; color: var(--gold); min-width: 2.6rem; }
+.mg-card { flex: 1; min-width: 0; }
 .mg-card__meta { display: flex; align-items: center; gap: .7rem; }
 .mg-badge { border: 1px solid var(--gold); color: var(--gold); font-size: .72rem; letter-spacing: .2em; padding: .05rem .5rem; border-radius: 2px; }
 .mg-card__title { font-size: 1.18rem; margin-top: .45rem; line-height: 1.55; }

@@ -5,7 +5,7 @@ interface Props { post: CollectionEntry<'blog'>; }
 const { post } = Astro.props;
 const slug = post.id.replace(/\/index$/, '');
 ---
-<article class="magazine-card">
+<article class="mg-card">
   <div class="mg-card__meta">
     <FormattedDate date={post.data.pubDate} />
     {post.data.repost && <span class="mg-badge">转载</span>}

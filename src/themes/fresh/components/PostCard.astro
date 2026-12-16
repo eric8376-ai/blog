@@ -5,7 +5,7 @@ interface Props { post: CollectionEntry<'blog'>; }
 const { post } = Astro.props;
 const slug = post.id.replace(/\/index$/, '');
 ---
-<article class="fresh-card">
+<article class="fr-card">
   {post.data.tags.length > 0 && (
     <ul class="fr-card__tags">
       {post.data.tags.map((tag) => <li class="fr-tag">{tag}</li>)}

@@ -5,7 +5,7 @@ interface Props { post: CollectionEntry<'blog'>; }
 const { post } = Astro.props;
 const slug = post.id.replace(/\/index$/, '');
 ---
-<article class="minimal-card">
+<article class="min-card">
   <h2 class="min-card__title"><a href={`/posts/${slug}/`}>{post.data.title}</a></h2>
   {post.data.description && <p class="min-card__desc">{post.data.description}</p>}
   <p class="min-card__meta"><FormattedDate date={post.data.pubDate} />{post.data.repost && <span class="min-badge">转载</span>}</p>

@@ -8,10 +8,10 @@ const nav = [
   { href: '/about/', label: '关于' },
 ];
 ---
-<header class="minimal-header">
-  <div class="container minimal-header__inner">
-    <a class="minimal-brand" href="/"><span class="serif">{site.title}</span></a>
-    <nav class="minimal-nav" aria-label="主导航">
+<header class="min-header">
+  <div class="container min-header__inner">
+    <a class="min-brand" href="/"><span class="serif">{site.title}</span></a>
+    <nav class="min-nav" aria-label="主导航">
       {nav.map((item) => (
         <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
       ))}

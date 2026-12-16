@@ -2,12 +2,12 @@
 import { site } from '../../../data/site';
 const year = new Date().getFullYear();
 ---
-<footer class="fresh-footer">
-  <div class="container fresh-footer__inner">
-    <p class="fresh-footer__tagline serif">{site.subtitle}</p>
-    <nav class="fresh-footer__links" aria-label="站内链接">
+<footer class="fr-footer">
+  <div class="container fr-footer__inner">
+    <p class="fr-footer__tagline serif">{site.subtitle}</p>
+    <nav class="fr-footer__links" aria-label="站内链接">
       {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
-    <p class="fresh-footer__copy">© {year} {site.author}</p>
+    <p class="fr-footer__copy">© {year} {site.author}</p>
   </div>
 </footer>
