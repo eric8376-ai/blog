@@ -1,5 +1,11 @@
 # blog · 变更记录
 
+## 2026-12-16 修复：浅色主题不再跟随系统深色模式（用户报障"全黑色很难看"）
+
+- 根因：minimal 等五套浅色主题带 `prefers-color-scheme: dark` 变量覆盖，访客系统为深色时整站变黑。首版截图验收时截图机恰是深色系统，把"全黑"误判为预期行为放过了——**验收必须在浅色/深色两种系统偏好下都看**
+- 修复：五套浅色主题（ink/minimal/magazine/fresh/cozy）删除暗色媒体查询、`color-scheme` 固定 `light`；明暗改为由主题决定（要深色切 `dark` 主题），不再跟系统
+- 验证：puppeteer 模拟深色/浅色两种系统偏好截图**字节级一致**（39345=39345），确认浅色固定；AI 视觉复核白底黑字、布局正常；线上抓取确认暗色变量残留 0（剩余 1 处 prefers-color-scheme 仅在 theme-color meta，只影响手机状态栏色）
+
 ## 2026-12-16 多主题体系（六套风格可切换，约 1 分钟生效）
 
 - **主题机制**：新增 `src/themes/<名>/`（ink 墨白、minimal 极简、dark 暗夜、magazine 杂志、fresh 清新卡片、cozy 暖屋手账），每套含 BaseLayout / Header / Footer / PostCard / PostList / Home + global.css，统一出口 index.ts
