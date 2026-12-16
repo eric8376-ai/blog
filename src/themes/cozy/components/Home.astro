@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../../../data/site';
+import PostCard from './PostCard.astro';
+import PostList from './PostList.astro';
+interface Props { posts: CollectionEntry<'blog'>[]; }
+const { posts } = Astro.props;
+---
+<section class="cz-head">
+  <div class="container">
+    <div class="cz-avatar">🐱</div>
+    <h1 class="cz-head__title">{site.title}</h1>
+    <p class="cz-head__sub">{site.subtitle}</p>
+    <nav class="cz-head__nav" aria-label="主导航">
+      <a href="/" aria-current="page">文章</a>
+      <a href="/categories/">栏目</a>
+      <a href="/tags/">标签</a>
+      <a href="/about/">关于</a>
+    </nav>
+  </div>
+</section>
+<section aria-label="文章列表">
+  <div class="container">
+    {posts.map((post, i) => (
+      <div class="cz-wrap" class:list={[i % 2 === 1 && 'cz-wrap--tilt']}>
+        <PostCard post={post} />
+      </div>
+    ))}
+  </div>
+</section>

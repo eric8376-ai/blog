@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostCard from './PostCard.astro';
+interface Props { posts: CollectionEntry<'blog'>[]; }
+const { posts } = Astro.props;
+---
+{posts.map((post, i) => (
+  <div class="cz-wrap" class:list={[i % 2 === 1 && 'cz-wrap--tilt']}>
+    <PostCard post={post} />
+  </div>
+))}

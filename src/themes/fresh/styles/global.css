@@ -1,0 +1,130 @@
+/* 清新卡片：浅蓝纸面、圆角卡片、彩色标签、双列网格 */
+:root {
+  color-scheme: light dark;
+  --bg: #f2f6fa; --card: #ffffff; --fg: #33404f; --mute: #8a97a5;
+  --blue: #4a90d9; --blue-soft: #e3f0fc; --pink: #f2789f; --pink-soft: #fce7ef;
+  --green: #52b788; --green-soft: #e2f5eb; --line: #e4ebf2; --code-bg: #2d3a4a;
+  --container: 50rem; --gutter: clamp(1.25rem, 5vw, 2.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16202b; --card: #1f2b38; --fg: #dbe5ef; --mute: #7f93a6; --blue: #6fb1ec; --blue-soft: #1d3247; --pink: #f491b3; --pink-soft: #3d2733; --green: #6cc79a; --green-soft: #1d3a2d; --line: #2c3a49; --code-bg: #101821; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 1rem/1.9 -apple-system, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif;
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+main { flex: 1; width: 100%; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--blue); }
+img { display: block; max-width: 100%; height: auto; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+::selection { background: var(--blue-soft); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.container { width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; }
+.serif { font-family: inherit; font-weight: 700; }
+.date { color: var(--mute); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.skip-link { position: absolute; top: .75rem; left: .75rem; z-index: 100; translate: 0 -200%; background: var(--blue); color: #fff; padding: .5rem 1rem; border-radius: 999px; font-size: .875rem; }
+.skip-link:focus { translate: 0 0; }
+
+/* 渐变页头 */
+.fr-header { background: linear-gradient(120deg, var(--blue), color-mix(in srgb, var(--pink) 70%, var(--blue))); }
+.fr-header__inner { display: flex; justify-content: space-between; align-items: center; padding: 1.05rem 0; }
+.fr-brand { color: #fff; font-weight: 700; font-size: 1.05rem; display: inline-flex; align-items: center; gap: .5rem; }
+.fr-brand__mark { opacity: .9; }
+.fr-nav { display: flex; gap: 1.3rem; }
+.fr-nav a { color: rgba(255, 255, 255, .92); font-size: .92rem; }
+.fr-nav a:hover, .fr-nav a[aria-current="page"] { color: #fff; }
+
+.fr-hero { background: linear-gradient(120deg, var(--blue), color-mix(in srgb, var(--pink) 70%, var(--blue))); color: #fff; text-align: center; padding: 4rem 0 4.8rem; }
+.fr-hero__title { font-size: 1.9rem; letter-spacing: .04em; }
+.fr-hero__sub { opacity: .88; margin-top: .7rem; font-size: .98rem; }
+
+/* 双列卡片 */
+.fr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: -2.4rem; padding-bottom: 1rem; }
+.post-list .fr-grid { margin-top: 0; }
+.fr-card { background: var(--card); border-radius: 14px; padding: 1.25rem 1.4rem 1.1rem; box-shadow: 0 4px 16px color-mix(in srgb, var(--fg) 8%, transparent); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.fr-card:hover { transform: translateY(-3px); }
+.fr-card__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+.fr-tag { border-radius: 999px; padding: .1rem .75rem; font-size: .76rem; }
+.fr-card__tags li:nth-child(3n+1) { background: var(--blue-soft); color: var(--blue); }
+.fr-card__tags li:nth-child(3n+2) { background: var(--green-soft); color: var(--green); }
+.fr-card__tags li:nth-child(3n) { background: var(--pink-soft); color: var(--pink); }
+.fr-card__title { font-size: 1.12rem; }
+.fr-card__desc { color: var(--mute); font-size: .9rem; margin-top: .5rem; flex: 1; }
+.fr-card__meta { display: flex; align-items: center; gap: .6rem; margin-top: .9rem; }
+.fr-badge { background: var(--pink-soft); color: var(--pink); border-radius: 999px; padding: .05rem .6rem; font-size: .75rem; }
+
+/* 页面头 / 标签云 */
+.page-head { padding: 3rem 0 1.6rem; text-align: center; }
+.page-head__eyebrow { color: var(--blue); font-size: .8rem; letter-spacing: .3em; margin: 0 0 .5rem; }
+.page-head__title { font-size: 1.6rem; }
+.page-head__count { color: var(--mute); font-size: .88rem; margin-top: .4rem; }
+.tag-cloud { padding: 2rem 0 3rem; display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+.tag-cloud__item { background: var(--card); border-radius: 999px; padding: .35rem 1.05rem; font-size: .9rem; color: var(--fg); box-shadow: 0 2px 8px color-mix(in srgb, var(--fg) 6%, transparent); }
+.tag-cloud__item:hover { color: var(--blue); }
+.tag-cloud__item span { color: var(--mute); font-size: .78rem; margin-left: .3em; }
+
+/* 文章页 */
+.post__header { background: var(--card); border-radius: 14px; margin-top: 2rem; padding: 2.2rem 2rem 1.6rem; box-shadow: 0 4px 16px color-mix(in srgb, var(--fg) 8%, transparent); }
+.repost-banner { color: var(--mute); font-size: .88rem; margin: 0 0 .9rem; }
+.post__title { font-size: 1.6rem; line-height: 1.5; }
+.post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
+.post__updated { font-size: .85rem; color: var(--mute); }
+.post__category { font-size: .85rem; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: .15rem .8rem; }
+.post__category:hover { color: var(--blue); }
+.tag-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+.tag-list a { background: var(--blue-soft); color: var(--blue); border-radius: 999px; padding: .12rem .75rem; font-size: .8rem; }
+.tag-list a:hover { color: var(--blue); }
+
+.prose { font-size: 1.02rem; line-height: 2; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-size: 1.3rem; margin-top: 2em; }
+.prose h3 { font-size: 1.12rem; margin-top: 1.8em; }
+.prose a { color: var(--blue); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue) 35%, transparent); text-underline-offset: 4px; }
+.prose strong { color: var(--fg); }
+.prose blockquote { background: var(--blue-soft); border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; margin: 1.4em 0; padding: .8em 1.2em; color: color-mix(in srgb, var(--blue) 55%, var(--fg)); }
+.prose img { margin: 1.6em 0; border-radius: 12px; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose ul { list-style: "●  "; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: var(--blue); }
+.prose li + li { margin-top: .4em; }
+.prose hr { border: none; border-top: 1px dashed var(--line); margin: 2.4em auto; width: 60%; }
+.prose code { background: color-mix(in srgb, var(--blue) 10%, transparent); padding: .12em .4em; border-radius: 6px; font-size: .88em; font-family: Consolas, monospace; }
+.prose pre { background: var(--code-bg); color: #a5d6ff; border-radius: 10px; padding: 1em 1.2em; overflow: auto; }
+.prose pre code { background: none; padding: 0; font-size: .86rem; line-height: 1.7; }
+.prose--page { padding: 1rem 0 3rem; }
+
+.post__pager { display: flex; justify-content: space-between; gap: 1rem; padding: 2.2rem 0 3.5rem; }
+.pager__link { max-width: 46%; display: flex; flex-direction: column; gap: .3rem; background: var(--card); border-radius: 12px; padding: .9rem 1.2rem; }
+.pager__link--next { text-align: right; margin-left: auto; }
+.pager__label { color: var(--mute); font-size: .8rem; }
+.pager__title { font-size: .92rem; }
+.pager__link:hover { transform: translateY(-2px); }
+
+/* 页脚 */
+.fr-footer { margin-top: 2.5rem; background: var(--card); }
+.fr-footer__inner { padding: 1.7rem 0; display: flex; flex-direction: column; gap: .4rem; align-items: center; text-align: center; }
+.fr-footer__tagline { color: var(--mute); font-size: .88rem; }
+.fr-footer__links { display: flex; gap: 1.2rem; }
+.fr-footer__links a { color: var(--mute); font-size: .85rem; }
+.fr-footer__copy { color: var(--mute); font-size: .8rem; }
+
+.not-found { padding: 6rem 0; text-align: center; }
+.not-found__code { font-size: 4rem; margin: 0 0 .6rem; color: var(--blue); }
+.not-found__link { color: var(--mute); font-size: .95rem; }
+
+@media (max-width: 680px) {
+  .fr-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .fr-nav { gap: .9rem; }
+  .fr-nav a { font-size: .85rem; }
+  .post__pager { flex-direction: column; }
+  .pager__link, .pager__link--next { max-width: 100%; text-align: left; }
+}

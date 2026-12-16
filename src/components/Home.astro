@@ -1,0 +1,10 @@
+---
+// 转发器：首页内容（hero + 文章列表）整体交给主题
+import { getTheme } from '../lib/theme';
+const { Home } = await getTheme();
+interface Props {
+  posts: any[];
+}
+const { posts } = Astro.props;
+---
+<Home posts={posts} />

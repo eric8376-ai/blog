@@ -1,0 +1,10 @@
+---
+// 转发器：实际渲染当前主题的文章列表（主题可自选顺序 / 网格 / 头版等布局）
+import { getTheme } from '../lib/theme';
+const { PostList } = await getTheme();
+interface Props {
+  posts: any[];
+}
+const { posts } = Astro.props;
+---
+<PostList posts={posts} />

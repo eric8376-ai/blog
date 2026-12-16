@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/PostCard.astro';
+import PostList from '../../components/PostList.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
 
@@ -33,7 +33,7 @@ const { posts } = Astro.props;
   </section>
   <section class="post-list" aria-label="文章列表">
     <div class="container">
-      {posts.map((post) => <PostCard post={post} />)}
+      <PostList posts={posts} />
     </div>
   </section>
 </BaseLayout>

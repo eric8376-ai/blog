@@ -1,39 +1,6 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import FormattedDate from './FormattedDate.astro';
-
-interface Props {
-  post: CollectionEntry<'blog'>;
-}
-
-const { post } = Astro.props;
-const slug = post.id.replace(/\/index$/, '');
+// 转发器：实际渲染当前主题的文章卡片
+import { getTheme } from '../lib/theme';
+const { PostCard } = await getTheme();
 ---
-
-<article class="post-card">
-  <div class="post-card__meta">
-    <FormattedDate date={post.data.pubDate} />
-    {
-      post.data.repost && (
-        <span class="badge badge--repost" title={`转载自 ${post.data.repost.source}`}>
-          转载
-        </span>
-      )
-    }
-  </div>
-  <h2 class="post-card__title serif">
-    <a href={`/posts/${slug}/`}>{post.data.title}</a>
-  </h2>
-  {post.data.description && <p class="post-card__desc">{post.data.description}</p>}
-  {
-    post.data.tags.length > 0 && (
-      <ul class="tag-list">
-        {post.data.tags.map((tag) => (
-          <li>
-            <a href={`/tags/${tag}/`}>#{tag}</a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-</article>
+<PostCard {...Astro.props} />

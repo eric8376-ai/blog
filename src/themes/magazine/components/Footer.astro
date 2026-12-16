@@ -1,0 +1,13 @@
+---
+import { site } from '../../../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="magazine-footer">
+  <div class="container magazine-footer__inner">
+    <p class="magazine-footer__tagline serif">{site.subtitle}</p>
+    <nav class="magazine-footer__links" aria-label="站内链接">
+      {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <p class="magazine-footer__copy">© {year} {site.author}</p>
+  </div>
+</footer>

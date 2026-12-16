@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../../../components/FormattedDate.astro';
+interface Props { post: CollectionEntry<'blog'>; }
+const { post } = Astro.props;
+const slug = post.id.replace(/\/index$/, '');
+---
+<article class="dark-card">
+  <div class="dk-card__head">
+    <FormattedDate date={post.data.pubDate} />
+    {post.data.repost && <span class="dk-badge">转载</span>}
+  </div>
+  <h2 class="dk-card__title"><a href={`/posts/${slug}/`}><span class="dk-arrow">»</span>{post.data.title}</a></h2>
+  {post.data.description && <p class="dk-card__desc">{post.data.description}</p>}
+  {post.data.tags.length > 0 && (
+    <ul class="tag-list">
+      {post.data.tags.map((tag) => <li><a href={`/tags/${tag}/`}>#{tag}</a></li>)}
+    </ul>
+  )}
+</article>

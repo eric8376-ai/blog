@@ -3,6 +3,11 @@
  * 站名、简介、社交链接都在这里改。
  */
 export const site = {
+  /**
+   * 当前主题（快速切换：改成下面任意一个，git push 后约 1 分钟生效）
+   * ink 墨白 · minimal 极简 · dark 暗夜 · magazine 杂志 · fresh 清新卡片 · cozy 暖屋手账
+   */
+  theme: 'minimal',
   /** 站名 */
   title: "Eric's Blog",
   /** 副标题 / 一句话介绍 */

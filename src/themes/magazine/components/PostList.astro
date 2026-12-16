@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostCard from './PostCard.astro';
+interface Props { posts: CollectionEntry<'blog'>[]; }
+const { posts } = Astro.props;
+---
+<div class="mg-list">
+  {posts.map((post, i) => (
+    <div class="mg-row">
+      <div class="mg-no serif">{String(i + 1).padStart(2, '0')}</div>
+      <PostCard post={post} />
+    </div>
+  ))}
+</div>

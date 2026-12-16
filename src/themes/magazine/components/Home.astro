@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../../../data/site';
+import PostCard from './PostCard.astro';
+import PostList from './PostList.astro';
+interface Props { posts: CollectionEntry<'blog'>[]; }
+const { posts } = Astro.props;
+---
+<section class="mg-masthead">
+  <div class="container">
+    <h1 class="mg-masthead__title serif">{site.title}</h1>
+    <p class="mg-masthead__sub">{site.subtitle}</p>
+  </div>
+</section>
+<section aria-label="文章列表">
+  <div class="container">
+    <PostList posts={posts} />
+  </div>
+</section>

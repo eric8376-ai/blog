@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../../../components/FormattedDate.astro';
+interface Props { post: CollectionEntry<'blog'>; }
+const { post } = Astro.props;
+const slug = post.id.replace(/\/index$/, '');
+---
+<article class="magazine-card">
+  <div class="mg-card__meta">
+    <FormattedDate date={post.data.pubDate} />
+    {post.data.repost && <span class="mg-badge">转载</span>}
+  </div>
+  <h2 class="mg-card__title serif"><a href={`/posts/${slug}/`}>{post.data.title}</a></h2>
+  {post.data.description && <p class="mg-card__desc">{post.data.description}</p>}
+</article>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
+import Home from '../components/Home.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../data/site';
 
@@ -10,16 +10,5 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 ---
 
 <BaseLayout title={`${site.title}｜${site.subtitle}`} description={site.description} path="/">
-  <section class="hero">
-    <div class="container">
-      <h1 class="hero__title serif">{site.title}</h1>
-      <p class="hero__subtitle">{site.subtitle}</p>
-    </div>
-  </section>
-
-  <section class="post-list" aria-label="文章列表">
-    <div class="container">
-      {posts.map((post) => <PostCard post={post} />)}
-    </div>
-  </section>
+  <Home posts={posts} />
 </BaseLayout>
