@@ -23,5 +23,7 @@ export const site = {
   links: [
     { label: 'GitHub', href: 'https://github.com/eric8376-ai' },
     { label: 'RSS', href: '/rss.xml' },
+    // 文章后台（书桌的「个人博客」，需要登录）
+    { label: '管理后台', href: 'https://desk.xmsrv.tech/blog' },
   ],
 } as const;

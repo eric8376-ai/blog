@@ -1,5 +1,10 @@
 # blog · 变更记录
 
+## 2026-12-18 功能：页脚加「管理后台」链接（用户需求：博客上能跳到管理端）
+
+- `src/data/site.ts` 的 `links` 加一项「管理后台」→ `https://desk.xmsrv.tech/blog`（书桌 desk 的「个人博客」，需要登录）。六套主题的页脚都是遍历 `site.links` 渲染的，不用改主题
+- 同日 desk 的博客后台做了手机适配并部署到线上 desk（https://desk.xmsrv.tech），记录在 desk 的 changelog
+
 ## 2026-12-16 修复：五套新主题页头/页脚/卡片外壳样式丢失（用户报障"样式都是乱的"）
 
 - 根因：主题生成脚本把**主题目录名**当成类名前缀拼进模板（页面是 `minimal-header`、`minimal-footer`），CSS 选择器写的却是 `.min-header`、`.min-footer`——五套新主题的页头、页脚、卡片外壳全部对不上样式（导航挤在站名下面、链接粘连、页脚不居中）。ink 主题是原文件迁移，不受影响
