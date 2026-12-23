@@ -3,6 +3,7 @@ title: "后 AI 时代最重要的问题"
 description: "当人工智能（AI）在生产端大规模取代人类劳动后，整个社会应该如何看待人的价值？这就是后AI时代最重要的问题，没有之一。"
 pubDate: 2026-11-27
 tags: [AI, 转载, 随笔]
+category: "AI时代"
 draft: false
 repost:
   author: "冯骥（公众号：冯骥Yocar）"
