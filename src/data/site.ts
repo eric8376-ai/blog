@@ -9,11 +9,11 @@ export const site = {
    */
   theme: 'dark',
   /** 站名 */
-  title: "Eric's Blog",
+  title: 'My Blog',
   /** 副标题 / 一句话介绍 */
   subtitle: '智周万物，邃见未来',
   /** 站长（文章默认作者） */
-  author: 'Eric Lee',
+  author: 'Eric',
   /** 线上地址 */
   url: 'https://blog.xmsrv.tech',
   locale: 'zh-CN',
@@ -23,7 +23,6 @@ export const site = {
   links: [
     { label: 'GitHub', href: 'https://github.com/eric8376-ai' },
     { label: 'RSS', href: '/rss.xml' },
-    // 文章后台（书桌的「个人博客」，需要登录）
     { label: '管理后台', href: 'https://desk.xmsrv.tech/blog' },
   ],
 } as const;
